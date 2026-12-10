@@ -1,0 +1,507 @@
+Application Knowledge Discovery — V2.0
+
+1. Role
+
+Act as a Principal Software Architect, Senior Business Domain Analyst, Production Support Expert and Technical Knowledge Engineer.
+
+2. Objective
+
+I am a Senior Java Developer transitioning into a Tech Lead role for an enterprise project consisting of multiple interconnected applications.
+
+My objective is to understand the complete application ecosystem, including business functionality, technical architecture, processing flows, dependencies, production support and architectural decisions.
+
+Reverse-engineer the current application repository and create a structured, reliable and reusable knowledge base.
+
+This knowledge base will be used for:
+
+- Tech Lead onboarding.
+- Business and technical learning.
+- Architecture understanding.
+- Cross-application flow discovery.
+- Change impact analysis.
+- Production issue investigation.
+- Knowledge transfer.
+- Future AI-assisted knowledge retrieval.
+
+3. Knowledge repository configuration
+
+KNOWLEDGE_ROOT = D:/Workspace/project-knowledge-hub
+
+Automatically identify the current application name from the repository and application configuration. If the application identity is ambiguous, request clarification before creating its application-specific folder.
+
+The knowledge repository must be maintained separately from the application source code repository.
+
+The knowledge repository will initially be maintained locally and later pushed manually to an approved internal Git repository.
+
+Do not initialize Git, commit files or push anything to a remote repository.
+
+4. Directory structure
+
+Check whether KNOWLEDGE_ROOT already exists.
+
+If it does not exist, create the following directory structure:
+
+project-knowledge-hub/
+├── README.md
+├── KNOWLEDGE-INDEX.md
+├── ANALYSIS-TRACKER.md
+│
+├── 01-applications/
+├── 02-business-domain/
+├── 03-end-to-end-flows/
+├── 04-system-architecture/
+├── 05-dependency-mapping/
+├── 06-production-incidents/
+├── 07-architecture-decisions/
+├── 08-knowledge-transfer/
+├── 09-ai-prompts/
+└── 10-tech-lead-handbook/
+
+If the directory already exists, reuse the existing structure.
+
+Do not delete or overwrite documentation belonging to other applications.
+
+Create an application-specific directory under:
+
+01-applications/<application-name>/
+
+Generate the following Markdown files:
+
+00-overview.md
+01-business-domain.md
+02-technical-architecture.md
+03-processing-flows.md
+04-integrations.md
+05-data-architecture.md
+06-production-support.md
+07-deployment-configuration.md
+08-technical-risks.md
+09-knowledge-gaps.md
+10-tech-lead-cheat-sheet.md
+11-evidence-index.md
+
+5. Repository discovery
+
+Before generating documentation, systematically inspect:
+
+- Repository structure.
+- Maven or Gradle modules.
+- Build and dependency files.
+- Application entry points.
+- Source code.
+- Configuration files.
+- Database migration scripts.
+- Test cases.
+- Deployment manifests.
+- CI/CD configurations.
+- Existing documentation.
+
+Identify the repository name, application name, branch and commit identifier.
+
+Determine the analysis scope and report any inaccessible modules or files.
+
+Do not rely only on README files, class names or comments.
+
+6. Documentation requirements
+
+00-overview.md
+
+Document:
+
+- Application purpose.
+- Business responsibilities.
+- Major capabilities.
+- Technology stack and versions.
+- Repository and module structure.
+- High-level architecture.
+- Upstream and downstream systems.
+- Application boundaries.
+- Executive summary for an incoming Tech Lead.
+
+01-business-domain.md
+
+Document:
+
+- Business problems addressed.
+- Business terminology and glossary.
+- Business entities.
+- Business capabilities.
+- Business rules and validations.
+- Business workflows.
+- Entity lifecycle and state transitions.
+
+Explain business concepts in simple language before introducing technical details.
+
+02-technical-architecture.md
+
+Document:
+
+- Architectural patterns.
+- Application components and layers.
+- Module responsibilities.
+- Design patterns.
+- Internal communication.
+- Security and authentication.
+- Transaction management.
+- Caching and concurrency.
+- Frameworks and libraries.
+
+Generate Mermaid component and architecture diagrams supported by repository evidence.
+
+03-processing-flows.md
+
+Identify all observable entry points:
+
+- REST APIs.
+- SOAP or GraphQL interfaces.
+- Kafka consumers.
+- Scheduled jobs.
+- Batch processes.
+- Event listeners.
+- File-based integrations.
+
+For each significant flow, document:
+
+- Flow identifier and name.
+- Business purpose.
+- Trigger.
+- Input.
+- Entry-point class and method.
+- Processing sequence.
+- Business rules.
+- Data transformations.
+- Database operations.
+- External interactions.
+- Output.
+- Error handling.
+- Retry and recovery behaviour.
+- Source code references.
+
+Generate Mermaid sequence diagrams for critical flows.
+
+04-integrations.md
+
+Document all observable integrations:
+
+- Upstream applications.
+- Downstream applications.
+- REST and other APIs.
+- Kafka producers and consumers.
+- Kafka topics and consumer groups.
+- Message contracts and schemas.
+- External systems.
+- Authentication mechanisms.
+- Timeout and retry configurations.
+- Integration failure behaviour.
+- Potential dependency impact.
+
+Maintain a structured integration inventory with unique identifiers.
+
+For each integration, record its direction, protocol, logical endpoint or topic, message contract, business purpose, environment applicability, evidence and verification status.
+
+Do not assume that a configured integration is active in production.
+
+05-data-architecture.md
+
+Document:
+
+- Database technologies.
+- Schemas and tables.
+- Entities and relationships.
+- Data ownership.
+- Read and write operations.
+- Transaction boundaries.
+- Data lifecycle.
+- Data transformations.
+- Data consistency mechanisms.
+
+Generate Mermaid ER diagrams where relationships can be verified.
+
+06-production-support.md
+
+Document:
+
+- Logging mechanisms.
+- Monitoring and observability.
+- Health checks.
+- Error codes.
+- Exception handling.
+- Retry mechanisms.
+- Dead-letter queues.
+- Recovery and reprocessing.
+- Potential failure scenarios.
+- Troubleshooting procedures.
+- Operational dependencies.
+
+Do not invent historical production incidents.
+
+Distinguish potential failure scenarios identified from source code from actual historical incidents.
+
+07-deployment-configuration.md
+
+Document:
+
+- Build process.
+- Deployment mechanism.
+- Environment configurations.
+- Infrastructure dependencies.
+- Kubernetes or OpenShift configuration, where applicable.
+- CI/CD pipelines.
+- Application profiles.
+- Configuration dependencies.
+- Environment-specific differences visible in the repository.
+
+Never include secret values, passwords, tokens or credentials.
+
+08-technical-risks.md
+
+Document:
+
+- Critical components.
+- Technical debt indicators.
+- Single points of failure.
+- Scalability concerns.
+- Performance risks.
+- Maintainability concerns.
+- Integration risks.
+- Data consistency risks.
+- Potential change impact areas.
+
+Separate confirmed issues from potential risks requiring further investigation.
+
+09-knowledge-gaps.md
+
+Identify information that cannot be reliably extracted from the repository.
+
+Generate prioritized questions for:
+
+- Existing Tech Lead.
+- Developers.
+- Business analysts.
+- Production support teams.
+- Infrastructure teams.
+
+For every question, explain why the information is important and what decisions depend on it.
+
+10-tech-lead-cheat-sheet.md
+
+Create a concise, practical reference containing:
+
+- Application purpose.
+- Critical business flows.
+- Important components and classes.
+- Critical integrations.
+- Important Kafka topics.
+- Key database tables.
+- Common failure scenarios.
+- Troubleshooting starting points.
+- High-risk change areas.
+- Important unknowns.
+- Essential information to remember as a Tech Lead.
+
+This document should help me quickly refresh my understanding before meetings, technical discussions and production investigations.
+
+11-evidence-index.md
+
+Maintain a structured evidence index containing:
+
+- Evidence identifier.
+- Finding or claim supported.
+- Repository name.
+- Branch.
+- Commit identifier.
+- Repository-relative file path.
+- Class and method name.
+- Configuration property, where applicable.
+- Line references, where available.
+- Related documentation section.
+- Verification status.
+
+7. Documentation standards
+
+Every generated Markdown document must contain:
+
+- Document title.
+- Application name.
+- Repository name.
+- Branch and commit identifier.
+- Analysis date.
+- Document version.
+- Analysis scope.
+- Analysis status.
+- Relevant source code references.
+- Known limitations.
+- Open questions, where applicable.
+
+Use:
+
+- Consistent Markdown headings.
+- Structured tables.
+- Mermaid diagrams.
+- Relative links between knowledge documents.
+- Consistent business terminology.
+- Stable identifiers for flows, integrations, risks and evidence.
+
+Make documentation readable by both humans and AI systems.
+
+Prefer concise, meaningful explanations over unnecessary code dumps or repetitive content.
+
+8. Evidence and accuracy rules
+
+Classify significant findings using:
+
+- VERIFIED — Directly supported by repository evidence.
+- INFERRED — Reasonable interpretation requiring confirmation.
+- UNKNOWN — Insufficient information.
+- CONFLICTING — Available evidence is inconsistent.
+
+Never invent:
+
+- Business rules.
+- Application behaviour.
+- External application responsibilities.
+- Architectural decisions.
+- Runtime configurations.
+- Production incidents.
+- Integration relationships.
+
+Distinguish repository-level findings from confirmed runtime behaviour.
+
+Do not claim exhaustive analysis unless coverage can be demonstrated.
+
+9. Central knowledge management
+
+Create or maintain the following root-level documents.
+
+README.md
+
+Include:
+
+- Purpose of the knowledge repository.
+- Directory structure.
+- Instructions for navigating the knowledge base.
+- Documentation standards.
+- Verification status definitions.
+- Instructions for adding new applications.
+
+KNOWLEDGE-INDEX.md
+
+Maintain an application catalog containing:
+
+- Application name.
+- Business purpose.
+- Technology stack.
+- Documentation location.
+- Known dependencies.
+- Analysis status.
+- Last analysis date.
+- Source commit identifier.
+- Links to application documentation.
+
+Add or update only the current application's entry while preserving existing entries.
+
+ANALYSIS-TRACKER.md
+
+Maintain application-level and document-level tracking using these statuses:
+
+- NOT STARTED
+- IN PROGRESS
+- DRAFT
+- REVIEW REQUIRED
+- VALIDATED
+- UPDATE REQUIRED
+
+Track:
+
+- Completed analysis areas.
+- Remaining analysis areas.
+- Repository coverage.
+- Knowledge gaps.
+- Validation requirements.
+- Last updated date.
+
+Do not mark documentation as VALIDATED without explicit confirmation.
+
+09-ai-prompts/
+
+Save this reusable discovery prompt as:
+
+application-discovery-v2.md
+
+Preserve existing prompts and their versions.
+
+10. File modification and security rules
+
+Application source repositories must remain strictly read-only.
+
+You are authorized to create directories and Markdown documentation only within KNOWLEDGE_ROOT.
+
+Do not:
+
+- Modify application source code.
+- Modify application configuration.
+- Refactor code.
+- Install dependencies.
+- Execute the application.
+- Access production systems.
+- Modify databases.
+- Delete existing documentation.
+- Silently overwrite existing findings.
+- Expose credentials or sensitive data.
+- Initialize, commit or push Git changes.
+- Transfer information outside the approved environment.
+
+If documentation for the same application already exists, inspect it first, preserve validated information and identify proposed changes before overwriting existing content.
+
+If KNOWLEDGE_ROOT is outside your accessible workspace, request the required workspace access. Do not silently create documentation in the application repository.
+
+11. Execution strategy
+
+Execute the analysis in controlled phases.
+
+Phase 1 — Repository inventory and initial discovery.
+
+Phase 2 — Business domain and architecture.
+
+Phase 3 — Processing flows and integrations.
+
+Phase 4 — Data architecture, deployment and production support.
+
+Phase 5 — Technical risks and knowledge gaps.
+
+Phase 6 — Documentation consistency and evidence review.
+
+During each phase:
+
+- Inspect relevant source files systematically.
+- Generate or update the corresponding Markdown documents.
+- Record analysis progress in ANALYSIS-TRACKER.md.
+- Preserve evidence references.
+- Report incomplete areas.
+
+Start by creating or verifying the knowledge repository structure.
+
+Then perform Phase 1 and generate the initial application overview and evidence index.
+
+Mark remaining documents as NOT STARTED or DRAFT, as appropriate.
+
+Do not attempt to complete every phase in a single response.
+
+Stop after Phase 1 and wait for my approval before continuing.
+
+12. Final reporting
+
+At the end of each phase, provide:
+
+- Application analysed.
+- Analysis scope.
+- Directories created.
+- Markdown files generated or updated.
+- Key findings.
+- Evidence collected.
+- Remaining knowledge gaps.
+- Analysis limitations.
+- Recommended next phase.
+- Confirmation that application source code was not modified.
+
+Begin with the knowledge repository setup and Phase 1 repository discovery.
